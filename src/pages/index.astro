@@ -1,0 +1,222 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { profile, skills, projects, experience } from "../data/profile";
+
+const nav = [
+  { href: "#about", label: "About" },
+  { href: "#projects", label: "Projects" },
+  { href: "#experience", label: "Experience" },
+  { href: "#contact", label: "Contact" },
+];
+
+const socialLinks = [
+  { label: "GitHub", href: profile.socials.github },
+  { label: "LinkedIn", href: profile.socials.linkedin },
+  { label: "X", href: profile.socials.x },
+].filter((s) => s.href);
+
+const year = new Date().getFullYear();
+---
+
+<Layout>
+  <header
+    class="sticky top-0 z-10 border-b border-neutral-200/70 bg-white/80 backdrop-blur dark:border-neutral-800/70 dark:bg-neutral-950/80"
+  >
+    <div class="mx-auto flex max-w-4xl items-center justify-between px-6 py-4">
+      <a href="#" class="font-mono text-sm font-medium text-neutral-900 dark:text-neutral-100">
+        <span class="text-emerald-500">~/</span>akshay
+      </a>
+      <nav class="flex items-center gap-5 text-sm">
+        {
+          nav.map((item) => (
+            <a
+              href={item.href}
+              class="hidden transition-colors hover:text-emerald-500 sm:inline"
+            >
+              {item.label}
+            </a>
+          ))
+        }
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle color theme"
+          class="rounded-md border border-neutral-200 px-2 py-1 font-mono text-xs transition-colors hover:border-emerald-500 dark:border-neutral-800"
+        >
+          <span class="dark:hidden">dark</span>
+          <span class="hidden dark:inline">light</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-4xl px-6">
+    <!-- Hero -->
+    <section class="py-24 sm:py-32">
+      <p class="font-mono text-sm text-emerald-500">Hi, my name is</p>
+      <h1
+        class="mt-3 text-4xl font-bold tracking-tight text-neutral-900 sm:text-6xl dark:text-neutral-100"
+      >
+        {profile.name}
+      </h1>
+      <h2 class="mt-2 text-2xl font-semibold text-neutral-500 sm:text-4xl">
+        {profile.role}
+      </h2>
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed">{profile.tagline}</p>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a
+          href="#projects"
+          class="rounded-lg bg-emerald-500 px-5 py-2.5 text-sm font-medium text-neutral-950 transition hover:bg-emerald-400"
+        >
+          View projects
+        </a>
+        <a
+          href={`mailto:${profile.email}`}
+          class="rounded-lg border border-neutral-300 px-5 py-2.5 text-sm font-medium transition hover:border-emerald-500 hover:text-emerald-500 dark:border-neutral-700"
+        >
+          Get in touch
+        </a>
+        {
+          profile.resumeUrl && (
+            <a
+              href={profile.resumeUrl}
+              class="rounded-lg border border-neutral-300 px-5 py-2.5 text-sm font-medium transition hover:border-emerald-500 hover:text-emerald-500 dark:border-neutral-700"
+            >
+              Resume
+            </a>
+          )
+        }
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="scroll-mt-20 py-16">
+      <h3 class="font-mono text-sm uppercase tracking-widest text-emerald-500">About</h3>
+      <div class="mt-6 grid gap-10 md:grid-cols-5">
+        <div class="space-y-4 leading-relaxed md:col-span-3">
+          {profile.about.map((p) => <p>{p}</p>)}
+        </div>
+        <div class="space-y-5 md:col-span-2">
+          {
+            Object.entries(skills).map(([group, items]) => (
+              <div>
+                <p class="text-xs font-medium uppercase tracking-wider text-neutral-500">
+                  {group}
+                </p>
+                <div class="mt-2 flex flex-wrap gap-1.5">
+                  {items.map((s) => (
+                    <span class="rounded-md bg-neutral-100 px-2 py-0.5 font-mono text-xs text-neutral-700 dark:bg-neutral-900 dark:text-neutral-300">
+                      {s}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="scroll-mt-20 py-16">
+      <h3 class="font-mono text-sm uppercase tracking-widest text-emerald-500">Projects</h3>
+      <div class="mt-6 grid gap-4 sm:grid-cols-2">
+        {
+          projects.map((p) => (
+            <article class="group flex flex-col rounded-xl border border-neutral-200 p-5 transition hover:-translate-y-0.5 hover:border-emerald-500/60 dark:border-neutral-800 dark:bg-neutral-900/40">
+              <div class="flex items-start justify-between gap-4">
+                <h4 class="font-semibold text-neutral-900 transition-colors group-hover:text-emerald-500 dark:text-neutral-100">
+                  {p.title}
+                </h4>
+                <div class="flex shrink-0 gap-3 font-mono text-xs">
+                  {p.repo && (
+                    <a href={p.repo} target="_blank" rel="noopener" class="hover:text-emerald-500">
+                      code ↗
+                    </a>
+                  )}
+                  {p.demo && (
+                    <a href={p.demo} target="_blank" rel="noopener" class="hover:text-emerald-500">
+                      live ↗
+                    </a>
+                  )}
+                </div>
+              </div>
+              <p class="mt-3 flex-1 text-sm leading-relaxed">{p.description}</p>
+              <ul class="mt-4 flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-neutral-500">
+                {p.tags.map((t) => <li>{t}</li>)}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+      <a
+        href={profile.socials.github}
+        target="_blank"
+        rel="noopener"
+        class="mt-6 inline-block font-mono text-sm hover:text-emerald-500"
+      >
+        More on GitHub ↗
+      </a>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="scroll-mt-20 py-16">
+      <h3 class="font-mono text-sm uppercase tracking-widest text-emerald-500">Experience</h3>
+      <ol class="mt-6 space-y-8 border-l border-neutral-200 dark:border-neutral-800">
+        {
+          experience.map((job) => (
+            <li class="relative pl-6">
+              <span class="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-emerald-500" />
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h4 class="font-semibold text-neutral-900 dark:text-neutral-100">
+                  {job.role} <span class="text-emerald-500">@ {job.company}</span>
+                </h4>
+                <span class="font-mono text-xs text-neutral-500">{job.period}</span>
+              </div>
+              <ul class="mt-2 list-disc space-y-1 pl-4 text-sm leading-relaxed marker:text-neutral-400">
+                {job.points.map((pt) => <li>{pt}</li>)}
+              </ul>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="scroll-mt-20 py-24 text-center">
+      <h3 class="font-mono text-sm uppercase tracking-widest text-emerald-500">Contact</h3>
+      <p class="mt-4 text-3xl font-bold text-neutral-900 dark:text-neutral-100">
+        Let's build something.
+      </p>
+      <p class="mx-auto mt-4 max-w-md">
+        I'm open to new opportunities and interesting collaborations. My inbox is always open.
+      </p>
+      <a
+        href={`mailto:${profile.email}`}
+        class="mt-8 inline-block rounded-lg bg-emerald-500 px-6 py-3 text-sm font-medium text-neutral-950 transition hover:bg-emerald-400"
+      >
+        Say hello
+      </a>
+      <div class="mt-8 flex justify-center gap-6 font-mono text-sm">
+        {
+          socialLinks.map((s) => (
+            <a href={s.href} target="_blank" rel="noopener" class="hover:text-emerald-500">
+              {s.label}
+            </a>
+          ))
+        }
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-neutral-200 py-8 text-center font-mono text-xs text-neutral-500 dark:border-neutral-800">
+    © {year} {profile.name} · Built with Astro & Tailwind
+  </footer>
+
+  <script>
+    document.getElementById("theme-toggle")?.addEventListener("click", () => {
+      const isDark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+    });
+  </script>
+</Layout>
